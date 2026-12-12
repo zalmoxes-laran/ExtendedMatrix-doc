@@ -503,6 +503,10 @@ How it connects
 4.2.1 serVSF - Serial Virtual Special Find (``SeriesOfVirtualSpecialFindUnit``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. image:: img/2D/serVSF.*
+  :width: 128px
+  :align: left
+
 A series of Virtual Special Finds is the **repetition of one and the same object**. Like the other series (serSU, serUSD, serUSV/n, serUSV/s), the series is itself a unit.
 
 *Example*: a broken tile found in the collapse (SF) is completed with a VSF; the roof is then covered with that same tile, instanced over its whole surface with a **serVSF**. The repaired tile (the VSF) is part of the series (``is_part_of``); the series says "this, repeated", and its paradata say where and how many.
@@ -510,7 +514,7 @@ A series of Virtual Special Finds is the **repetition of one and the same object
 .. warning::
    A serVSF is **not** for pieces that are all different. The drums of a column that tapers are each a VSF of their own (or an SF), held by the VSF of the column: the discriminant is the identity of form, not the number of pieces.
 
-In yEd a serVSF is drawn as an **ellipse** (the shape of every series) with the border of the VSF (``#B19F61``).
+A serVSF is drawn as an **ellipse** (the shape of every series) with the colours of the VSF.
 
 
 How it connects
@@ -712,6 +716,10 @@ they mean opposite things.
 6.1 US- - Negative Stratigraphic Unit (``NegativeStratigraphicUnit``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. image:: img/2D/USN.*
+  :width: 128px
+  :align: left
+
 **A US- is an empty space left by a removal: a pit cut into a layer, an opening broken through a wall, an erosion surface, a demolition.** Something was there and was taken away. Older texts write it -SU; in the graph its type is ``USN``.
 
 *Example.* On the Great Temple, the destruction that took away the upper part
@@ -738,6 +746,10 @@ How it connects
 
 6.2 USNt - Neutral Stratigraphic Unit (``NeutralStratigraphicUnit``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: img/2D/USNt.*
+  :width: 128px
+  :align: left
 
 **A USNt is an empty space that was built on purpose: a door or window opening, a niche, the empty volume of a room.** Nothing was ever removed: the wall was built around it.
 

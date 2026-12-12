@@ -43,6 +43,7 @@ GLYPHS = {
     "serUSVs": "serUSVs", "SE": "SE", "continuity": "continuity",
     "property": "property", "extractor": "extractor",
     "combiner": "combiner", "document": "document",
+    "serVSF": "serVSF", "USN": "USN", "USNt": "USNt", "UL": "UL",
 }
 
 # The node types that get a "connects to" table: node_type -> label in the manual
