@@ -15,14 +15,17 @@ These connectors establish temporal relationships between stratigraphic units.
 
 .. _isbefore:
 
-1.1. Is Before (``is_before``)
-~~~~~~~~~~~~~~~~~~~~~~~~~
+1.1. Is After (``is_after``) — the arrow goes down
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. image:: img/connectors/is_before.png
-   :width: 128px
-   :align: left
+**The arrow always goes from the more recent unit to the older one, and you read
+it "is after".** In the matrix the recent units sit higher, so the arrow points
+down: *SU2 → SU1* means "SU2 is after SU1". Read every arrow aloud; if the
+sentence sounds wrong, the arrow is the wrong way round.
 
-Indicates a temporal sequence where one stratigraphic unit occurs before another. This is one of the fundamental relationships in stratigraphic documentation, establishing the chronological order of events and formations.
+Since s3Dgraphy 1.5.3 the graph stores this relation as ``is_after``. The name
+``is_before``, used in earlier versions of this manual, is the same relation
+read backwards (from the older unit to the more recent one): you never draw it.
 
 **Allowed Connections:**
   * Source: Stratigraphic Unit

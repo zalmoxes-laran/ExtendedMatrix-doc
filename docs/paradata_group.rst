@@ -17,7 +17,7 @@ An important feature of paradata groups is the ability to **collapse** them into
    Formalised in EM 1.5 as **DP-60 — Paradata NodeGroup**. The
    ``ParadataNodeGroup`` class (s3Dgraphy) is the structural counterpart
    of the yEd palette entry: it aggregates the per-US paradata chain
-   (``PropertyNode → ExtractorNode → CombinerNode → Document``) into a
+   (``PropertyNode → CombinerNode → ExtractorNode → DocumentNode``, the combiner being optional) into a
    single ``<US>_PD`` container that inherits the US's
    ``is_in_activity`` edge and links its children via
    ``is_in_paradata_nodegroup``. The decluttering benefit is therefore
