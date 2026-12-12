@@ -6,22 +6,31 @@ Properties (Qualia)
 Introduction
 ------------
 
+**Qualia are the kinds of property a unit can have: its material, its dimensions, its date, its function, its style.** This page is the catalogue: pick from it the name of the property you are adding.
+
+*Example.* The foundation SU001 of the Great Temple has the property
+*material* = stone. "Material" is a quale of the family *Physical and
+Material*; "stone" is its value.
+
+Where the word comes from
+-------------------------
+
 The term "qualia" originated in philosophy of mind to describe subjective sensory experiences. In computational linguistics, Pustejovsky (1995) redefined it as a structural framework to describe objects by combining objective properties with functional and generative aspects. This work was foundational for natural language processing and AI, as it provided a systematic way for machines to understand and generate context-dependent meanings of words and concepts. The Extended Matrix further develops this structured approach for Cultural Heritage documentation needs, maintaining its compatibility with computational processing while specializing it for the domain's requirements.
 
 While Pustejovsky's original framework (Formal, Constitutive, Telic, and Agentive roles) provides valuable theoretical foundations, the Extended Matrix adopts a more specialized structure optimized for Cultural Heritage documentation.
 
 Extended Matrix Qualia Categories
---------------------------------
+---------------------------------
 
 .. note::
    :class: admonition-purple
 
    The structure is accessible in a structured format via JSON at  
-   `EM Blender Tools - Qualia Types JSON <https://github.com/zalmoxes-laran/EM-blender-tools/blob/EMtools_3dgraphy/s3Dgraphy/JSON_config/em_qualia_types.json>`_.
+   `s3Dgraphy - em_qualia_types.json <https://github.com/ExtendedMatrix/s3Dgraphy/blob/s3dgraphy_v1.6dev/src/s3dgraphy/JSON_config/em_qualia_types.json>`_.
 
 
 1. Physical and Material Qualia
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Qualia describing tangible and measurable characteristics.
 
@@ -149,7 +158,7 @@ Construction and execution techniques:
     * Vocabulary source: Getty AAT
     * Expected extractors: visual inspection, technical analysis
 
-1. Spatiotemporal Qualia
+2. Spatiotemporal Qualia
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 Spatial and temporal characteristics.
@@ -209,7 +218,7 @@ Spatial Qualia
      into RDF — not the fact that the proxy is a property.
 
 Temporal Qualia
-^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
 
 * **Absolute Start Date**
     * Getty AAT: `300404284 <http://vocab.getty.edu/aat/300404284>`_
@@ -227,13 +236,13 @@ Temporal Qualia
     * Values: stratigraphy, typology, c14, dendrochronology, historical_sources, stylistic_analysis
     * Expected extractors: dating analysis, laboratory analysis
 
-1. Functional Qualia
-~~~~~~~~~~~~~~~~~~~
+3. Functional Qualia
+~~~~~~~~~~~~~~~~~~~~
 
 Use and performance characteristics.
 
 Telic Qualia
-^^^^^^^^^^^
+^^^^^^^^^^^^
 Original and intended functions:
 
 * **Primary Function**
@@ -249,7 +258,7 @@ Original and intended functions:
     * Expected extractors: functional analysis, historical research
 
 Structural Qualia
-^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
 Structural and mechanical roles:
 
 * **Structural Role**
@@ -265,7 +274,7 @@ Structural and mechanical roles:
     * Expected extractors: structural analysis
 
 Performative Qualia
-^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
 Performance and capability characteristics:
 
 * **Load Capacity**
@@ -275,12 +284,12 @@ Performance and capability characteristics:
     * Expected extractors: structural analysis, load testing
 
 4. Cultural and Interpretive Qualia
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Cultural significance and meaning.
 
 Stylistic Qualia
-^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
 Artistic and stylistic characteristics:
 
 * **Artistic Style**
@@ -296,21 +305,21 @@ Artistic and stylistic characteristics:
     * Expected extractors: historical analysis, stylistic analysis
 
 5. Contextual Qualia
-~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
 
 Management and administrative information (Experimental category).
 
 Administrative Qualia
-^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
 
 * **Inventory Number**
     * Getty AAT: `300312355 <http://vocab.getty.edu/aat/300312355>`_
-    * CIDOC CRM: :property:`P48_has_preferred_identifier`
+    * CIDOC CRM: ``P48_has_preferred_identifier``
     * Expected extractors: archival research, museum documentation
 
 * **Legal Status**
     * Getty AAT: `300435427 <http://vocab.getty.edu/aat/300435427>`_
-    * CIDOC CRM: :property:`P104_is_subject_to`
+    * CIDOC CRM: ``P104_is_subject_to``
     * Vocabulary source: Getty AAT
     * Expected extractors: legal documentation, administrative research
 
@@ -320,23 +329,23 @@ Administrative Qualia
 
 * **Conservation Status**
     * Getty AAT: `300435429 <http://vocab.getty.edu/aat/300435429>`_
-    * CIDOC CRM: :property:`P44_has_condition`
+    * CIDOC CRM: ``P44_has_condition``
     * Vocabulary source: Getty AAT
     * Expected extractors: conservation assessment, condition survey
 
 * **Access Conditions**
     * Getty AAT: `300435430 <http://vocab.getty.edu/aat/300435430>`_
-    * CIDOC CRM: :property:`P104_is_subject_to`
+    * CIDOC CRM: ``P104_is_subject_to``
     * Vocabulary source: Getty AAT
     * Expected extractors: access assessment, management review
 
 Implementation in s3Dgraphy
---------------------------
+---------------------------
 
 The Extended Matrix qualia framework is implemented in the s3Dgraphy library through a structured JSON schema that provides standardized definitions, controlled vocabularies, and mappings to established standards. The complete schema can be found in the s3Dgraphy library documentation [link to be provided].
 
 Temporal Perception System
--------------------------
+--------------------------
 
 .. _actornode:
 

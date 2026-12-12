@@ -1,10 +1,24 @@
 Extractor Types
-==============
+===============
 
 Introduction
------------
+------------
 
-Extractors are specialized tools and methodologies used in the Extended Matrix framework to derive qualia (properties) from source documents. Each extractor type is designed for specific kinds of analysis and has defined accuracy levels, validation requirements, and reliability factors.
+**An extractor is one reading of one document** (see :ref:`extractornode`). This page lists the **kinds** of reading you can make — measuring on a 3D model, reading a lab report, dating from an archive — so that you can say which kind each extractor is.
+
+*Example.* "The foundation measures 9.7 × 14.5 m", read on the photogrammetric
+survey of the Great Temple, is a reading of the kind *3D Model Analysis*.
+
+For each kind the page lists the usual sources, the properties it gives, the
+tools and what makes it more or less reliable.
+
+.. note::
+
+   **The reliability factors and the validation requirements below are
+   indicative.** They suggest good practice (cross-checking, peer review, a
+   number of samples); they are not rules of the language, and an extractor
+   that does not meet them is still a valid extractor. Say in the extractor
+   what you did.
 
 .. admonition:: What an extractor is based on (EM 1.6)
    :class: note
@@ -34,11 +48,11 @@ Extractors are specialized tools and methodologies used in the Extended Matrix f
    :class: admonition-purple
 
    The structured version of the extractors is available in JSON format at  
-   `EM Blender Tools - Extractor Types JSON <https://github.com/zalmoxes-laran/EM-blender-tools/blob/EMtools_3dgraphy/s3Dgraphy/JSON_config/em_extractor_types.json>`_.
+   `s3Dgraphy - em_extractor_types.json <https://github.com/ExtendedMatrix/s3Dgraphy/blob/s3dgraphy_v1.6dev/src/s3dgraphy/JSON_config/em_extractor_types.json>`_.
 
 
 Physical Measurement Extractors
-----------------------------
+-------------------------------
 :Getty AAT: `300053578 <http://vocab.getty.edu/aat/300053578>`_
 :CIDOC CRM: Activity: :class:`E16_Measurement`, Result: :class:`E54_Dimension`
 
@@ -75,7 +89,7 @@ Methods for extracting dimensional data from various documents:
         * Minimum 3 samples
 
 Material Analysis Extractors
--------------------------
+----------------------------
 :Getty AAT: `300053816 <http://vocab.getty.edu/aat/300053816>`_
 :CIDOC CRM: Activity: :class:`E7_Activity`, Procedure: :class:`E29_Design_or_Procedure`
 
@@ -110,7 +124,7 @@ Material Analysis Extractors
         * Minimum 1 sample
 
 Temporal Analysis Extractors
--------------------------
+----------------------------
 :Getty AAT: `300054714 <http://vocab.getty.edu/aat/300054714>`_
 :CIDOC CRM: Activity: :class:`E13_Attribute_Assignment`, Result: :class:`E52_Time-Span`
 
@@ -145,7 +159,7 @@ Temporal Analysis Extractors
         * Minimum 1 sample
 
 Functional Analysis Extractors
----------------------------
+------------------------------
 :Getty AAT: `300068003 <http://vocab.getty.edu/aat/300068003>`_
 :CIDOC CRM: Activity: :class:`E13_Attribute_Assignment`, Result: :class:`E55_Type`
 
@@ -180,7 +194,7 @@ Functional Analysis Extractors
         * Minimum 5 samples
 
 Cultural Analysis Extractors
--------------------------
+----------------------------
 :Getty AAT: `300379612 <http://vocab.getty.edu/aat/300379612>`_
 :CIDOC CRM: Activity: :class:`E13_Attribute_Assignment`, Result: :class:`E28_Conceptual_Object`
 
@@ -215,7 +229,7 @@ Cultural Analysis Extractors
         * Minimum 5 samples
 
 Conservation Analysis Extractors
------------------------------
+--------------------------------
 :Getty AAT: `300435429 <http://vocab.getty.edu/aat/300435429>`_
 :CIDOC CRM: Activity: :class:`E14_Condition_Assessment`, Result: :class:`E3_Condition_State`
 :CEN 16096: Condition Assessment Level 1, Visual survey

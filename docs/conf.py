@@ -39,6 +39,9 @@ exclude_patterns = [
     # snippets consumable but unindexed so Sphinx doesn't parse them as
     # orphan standalone documents.
     '_includes/**',
+    # Tables and notes generated from s3Dgraphy by _tools/sync_from_s3dgraphy.py,
+    # pulled in with `.. include::` from the node and connector pages.
+    '_generated/**',
 ]
 
 # -- Options for HTML output

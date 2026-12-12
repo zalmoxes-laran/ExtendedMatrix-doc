@@ -141,6 +141,7 @@ is shared with a team rather than kept on one computer.
    learn_EM
    em_workspace_preparation
    usage
+   reading_a_graph
    draw_the_matrix
    project_organization
 

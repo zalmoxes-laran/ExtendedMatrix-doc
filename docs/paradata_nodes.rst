@@ -1,12 +1,28 @@
 Paradata Nodes
-=============
+==============
 
 .. _paradatanodes:
 
 Introduction
------------
+------------
 
-Paradata nodes (``ParadataNode``, also known as validation nodes) are a specialized set of nodes designed to express data provenance—documenting how we know what we know about stratigraphic units. These nodes form a "family" that works together to create a clear chain of evidence and interpretation.
+**Paradata nodes say how we know what we say about a unit.** Every statement — "this wall was brick", "this foundation was 14.5 m long" — hangs from a small chain: the **document** we read, the **extractor** (what we read in it), the **combiner** (when we put several readings together) and the **property** (what we conclude).
+
+*Example.* On the Great Temple of Sarmizegetusa, the reconstructed foundation
+USV100 has the property *building_type = templum cum porticibus*. Where does
+it come from? From the combiner C.01, which puts together two readings
+(D.35.01 and D.35.02) of the same book, D.35 (Gros, *L'architettura romana*).
+
+.. figure:: img/connectors/paradata_chain.*
+   :width: 600px
+   :align: center
+
+   The chain, right and wrong. The arrows go from the unit to the evidence;
+   read them backwards and you have the argument: document → extractor →
+   combiner → property → unit. A combiner never points to a document: the
+   reading in between is the extractor.
+
+Paradata nodes (``ParadataNode``, also known as validation nodes) form a "family" that works together to create a clear chain of evidence and interpretation.
 
 .. note::
 
@@ -73,16 +89,16 @@ Paradata Node types
 .. _propertynode:
 
 Property Node (``PropertyNode``)
-~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. image:: img/2D/property.png
+.. image:: img/2D/property.*
    :width: 128px
    :align: left
 
-A property node represents a specific characteristic or attribute of a stratigraphic unit. The name of a property corresponds to its type (e.g., :ref:`material <material_type>`, :ref:`height <height_qualia>`, :ref:`length <length_qualia>`).
+**A property is one thing we say about a unit: its material, its height, its date, its shape.** The name of a property corresponds to its type (e.g., :ref:`material <material_type>`, :ref:`height <height_qualia>`, :ref:`length <length_qualia>`).
 
 .. note::
-   For a complete taxonomy of property types and their relationships, please refer to the `Properties (Qualia) section of this documentation <https://docs.extendedmatrix.org/en/1.5/paradata_nodes.html>`_.
+   For a complete taxonomy of property types and their relationships, see :doc:`qualia`.
 
 .. admonition:: Example
    :class: example
@@ -95,19 +111,34 @@ A property node represents a specific characteristic or attribute of a stratigra
 
    s3Dgraphy automatically generates unique identifiers by combining the ID of the connected stratigraphic unit with the property name (e.g., "USM100.height", "SF10.material").
 
+**How it connects**
+
+.. include:: _generated/connections/property.rst
+
+.. TRY-IN-EMSTUDIO: property
+
+.. admonition:: Try it in EMStudio
+   :class: note
+
+   An exercise on this node will open here in the training mode of EMStudio.
+
+
 .. _documentnode:
 
 Document Node (``DocumentNode``)
-~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. image:: img/2D/document.png
+.. image:: img/2D/document.*
    :width: 64px
    :align: left
 
-A document node represents primary sources that provide evidence about stratigraphic units.
+**A document is a source you can point to: a report, a photograph, a drawing, a 3D survey, a book.** It says nothing by itself until someone reads it: the reading is the extractor.
+
+*Example.* On the Great Temple, D.01 is the photogrammetric survey of 2015 and
+D.35 is a book on Roman architecture. Both are documents.
 
 .. note::
-   For a complete taxonomy of document (source) types and their relationships, please refer to the `Document (Source) section of this documentation <https://docs.extendedmatrix.org/en/1.5/source_node.html>`_.
+   For a complete taxonomy of document (source) types and their relationships, see :doc:`source_node`.
 
 .. admonition:: Example
    :class: example
@@ -118,16 +149,32 @@ A document node represents primary sources that provide evidence about stratigra
    * Ancient texts
    * Survey drawings
 
+**How it connects**
+
+.. include:: _generated/connections/document.rst
+
+.. TRY-IN-EMSTUDIO: document
+
+.. admonition:: Try it in EMStudio
+   :class: note
+
+   An exercise on this node will open here in the training mode of EMStudio.
+
+
 .. _extractornode:
 
 Extractor Node (``ExtractorNode``)
-~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. image:: img/2D/extractor.png
+.. image:: img/2D/extractor.*
    :width: 90px
    :align: left
 
-An extractor node captures how researchers interpret information from source documents.
+**An extractor is one reading of one document: what you saw or read in it, in a sentence.** One document can have many extractors, one for each thing you take from it.
+
+*Example.* From the 2015 survey of the Great Temple (D.01), the extractor
+D.01.08 reads "the foundation USV100 measures 9.7 × 14.5 m". The number goes
+into the property *length* of USV100.
 
 .. admonition:: Practical Example
    :class: example
@@ -158,34 +205,52 @@ An extractor node captures how researchers interpret information from source doc
    4. Visible remains of mortar joints of approximately 1 finger width"
 
    **Resulting Property Node**
+
    - Property: construction_technique
    - Value: opus testaceum
    - Reliability: high
    - Supporting evidence: Photographic documentation showing characteristic 
      patterns of Roman brick construction technique
 
-    This example demonstrates how an extractor transforms visual information from a historical photograph into a documented construction technique property, creating a clear chain of evidence from source to interpretation.
+   This example demonstrates how an extractor transforms visual information from a historical photograph into a documented construction technique property, creating a clear chain of evidence from source to interpretation.
 
 
 
 .. note::
-   For a complete taxonomy of extracto (interpretation) types and their relationships, please refer to the `Extractor (Interpretation) section of this documentation <https://docs.extendedmatrix.org/en/1.5/extractor_nodes.html>`_.
+   For a complete taxonomy of extracto (interpretation) types and their relationships, see :doc:`extractor_nodes`.
 
 .. admonition:: Example
    :class: example
 
    An archaeologist reading a 19th-century excavation report might note: "The description on page 10 clearly identifies this capital as being made of Pentelic marble, based on the crystalline structure described."
 
+
+**How it connects**
+
+.. include:: _generated/connections/extractor.rst
+
+.. TRY-IN-EMSTUDIO: extractor
+
+.. admonition:: Try it in EMStudio
+   :class: note
+
+   An exercise on this node will open here in the training mode of EMStudio.
+
 .. _combinernode:
 
 Combiner Node (``CombinerNode``)
-~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. image:: img/2D/combiner.png
+.. image:: img/2D/combiner.*
    :width: 90px
    :align: left
 
-A combiner node represents the synthesis of multiple interpretations to support a single conclusion.
+**A combiner is the reasoning that puts two or more readings together to reach one conclusion.** It points to extractors, never directly to documents.
+
+*Example.* On the Great Temple the property *construction_error* of USV100
+("errors of 1–2 Roman feet in the foundations") comes from the combiner C.02,
+which joins measures read on the survey (D.01.12, D.01.39, D.01.40) and a
+comparison read in a book on Roman architecture (D.40.01).
 
 .. admonition:: Example
    :class: example
@@ -198,8 +263,20 @@ A combiner node represents the synthesis of multiple interpretations to support 
   
    To establish comprehensive documentation of a column's properties.
 
+**How it connects**
+
+.. include:: _generated/connections/combiner.rst
+
+.. TRY-IN-EMSTUDIO: combiner
+
+.. admonition:: Try it in EMStudio
+   :class: note
+
+   An exercise on this node will open here in the training mode of EMStudio.
+
+
 Working Together: The Paradata Chain
----------------------------------
+------------------------------------
 
 .. admonition:: Example
    :class: example
@@ -221,7 +298,7 @@ Working Together: The Paradata Chain
    * Wisdom: Applied understanding (Property Nodes)
 
 Multiple Source Validation
-------------------------
+--------------------------
 
 .. admonition:: Example
    :class: example
@@ -272,7 +349,7 @@ Name conventions
    * Property nodes: same name as the property (height, material, etc..)
 
 Best Practices
-------------
+--------------
 
 1. **Documentation Chain Integrity**
    * Maintain clear links between all nodes in the chain
@@ -290,7 +367,7 @@ Best Practices
    * Note alternative interpretations when relevant
 
 References
----------
+----------
 
 The paradata chain concept is grounded in the DIKW (Data-Information-Knowledge-Wisdom) hierarchy:
 

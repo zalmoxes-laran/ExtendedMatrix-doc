@@ -13,20 +13,43 @@ Connector Types
 
 These connectors establish temporal relationships between stratigraphic units.
 
+.. _isafter:
+
 .. _isbefore:
 
-1.1. Is Before (``is_before``)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1.1. Is After (``is_after``) — the arrow goes down
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. image:: img/connectors/is_before.png
-   :width: 128px
-   :align: left
+**The arrow always goes from the more recent unit to the older one, and you read
+it "is after".** In the matrix the recent units sit higher, so the arrow points
+down.
 
-Indicates a temporal sequence where one stratigraphic unit occurs before another. This is one of the fundamental relationships in stratigraphic documentation, establishing the chronological order of events and formations.
+.. figure:: img/connectors/is_after.*
+   :width: 480px
+   :align: center
 
-**Allowed Connections:**
-  * Source: Stratigraphic Unit
-  * Target: Stratigraphic Unit
+   Left: SU2 sits on top of SU1, so SU2 *is after* SU1 and the arrow goes down
+   from SU2 to SU1. Right: the most common mistake, an arrow that climbs from
+   the older unit to the more recent one. It says the opposite of what you see
+   on site.
+
+Read every arrow aloud, from where it starts to where it ends: *"SU2 is after
+SU1"*. If the sentence sounds wrong, the arrow is the wrong way round.
+
+*A practical example.* On the Great Temple of Sarmizegetusa a restoration of the
+late 1970s and 1980s (SU020) rebuilt the walls on top of a destruction surface (SU019), which
+in turn cuts the Roman foundations (SU001–SU004). The arrows run
+SU020 → SU019 → SU001: each one says "is after" the unit below it. See
+:doc:`reading_a_graph` for the whole excerpt.
+
+**Why "is after" and not "is before".** The same fact can be said both ways:
+"SU2 is after SU1" and "SU1 is before SU2". The graph stores it once, in the
+direction of the arrow you draw, and that direction is ``is_after``. Earlier
+versions of this manual called the arrow ``is_before``: that name survives only
+as the *reverse reading*, the one a tool uses when it walks the arrow backwards
+(from the older unit to the more recent one). You never draw it.
+
+.. include:: _generated/connections/edge_is_after.rst
 
 .. _hassametime:
 
@@ -39,9 +62,7 @@ Indicates a temporal sequence where one stratigraphic unit occurs before another
 
 Indicates that two elements are contemporaneous, meaning they existed or were created at the same time. This relationship helps establish horizontal relationships in the stratigraphic sequence.
 
-**Allowed Connections:**
-  * Source: Stratigraphic Unit
-  * Target: Stratigraphic Unit
+.. include:: _generated/connections/edge_has_same_time.rst
 
 .. _changedfrom:
 
@@ -54,9 +75,8 @@ Indicates that two elements are contemporaneous, meaning they existed or were cr
 
 Represents the transformation of an object over time, indicating that one stratigraphic unit evolved or changed into another form. This connector uses a **dotted line** in the GraphML representation.
 
-**Allowed Connections:**
-  * Source: Stratigraphic Unit (any subtype)
-  * Target: Stratigraphic Unit (any subtype)
+.. include:: _generated/connections/edge_changed_from.rst
+
 
 .. _instancechains:
 
@@ -113,11 +133,46 @@ A unit that merely **survives** unchanged into later epochs is not a chain: it i
 
 Represents all data and property provenance relationships in the Extended Matrix. This connector type is used to document how properties are associated with stratigraphic units, how data is extracted from sources, and how information is combined or synthesized.
 
-**Allowed Connections:**
-  * Between Stratigraphic Units and Property Nodes
-  * Between Property Nodes and Extractor/Combiner Nodes
-  * Between Extractor Nodes and Document Nodes
-  * Between Combiner Nodes and Extractor Nodes
+**The chain always passes through an extractor.** A document says nothing until
+someone reads it: the reading is the extractor. So a combiner never points to a
+document, and a property never points to a document: both go through the
+extractors.
+
+Read the chain from the unit down to the evidence:
+
+*USV100 has the property* building_type *— which comes from the combiner C.01
+— which combines two readings, the extractors D.35.01 and D.35.02 — which are
+both extracted from the document D.35.*
+
+Read it the other way, from the evidence up, and it becomes the argument:
+*document → extractor → combiner → property → unit*.
+
+.. figure:: img/connectors/paradata_chain.*
+   :width: 600px
+   :align: center
+
+   Left: a real chain from the Great Temple of Sarmizegetusa. The combiner C.01
+   joins two readings of the same document. Right: the mistake seen most often,
+   a combiner drawn straight to the document. Nothing says *what* was read in
+   it, and s3Dgraphy does not accept the link.
+
+In the graph, "provenance" is four relations, one for each step of the chain:
+
+``has_property`` (unit → property)
+
+.. include:: _generated/connections/edge_has_property.rst
+
+``has_data_provenance`` (property → extractor or combiner)
+
+.. include:: _generated/connections/edge_has_data_provenance.rst
+
+``combines`` (combiner → extractor)
+
+.. include:: _generated/connections/edge_combines.rst
+
+``extracted_from`` (extractor → document)
+
+.. include:: _generated/connections/edge_extracted_from.rst
 
 3. Special Relationships
 ------------------------
@@ -135,9 +190,8 @@ These connectors handle specific cases and general relationships.
 
 Represents contrasting or mutually exclusive time branches in the documentation.
 
-**Allowed Connections:**
-  * Source: Time Branch Node Group
-  * Target: Time Branch Node Group
+.. include:: _generated/connections/edge_contrasts_with.rst
+
 
 .. _genericconnection:
 
@@ -159,7 +213,7 @@ In the GraphML representation, containment is expressed through **group nodes**:
    :width: 200
    :align: center
 
-   Example of containment: a wall (US10101) contains a reused capital (SF10102). The find is drawn inside the US group node in yEd. (Under the current definition a capital built into a wall, fixed and immovable, is a Repositioned Special Find, RSF: see :ref:`rsfnode`; the figure predates it.) On import, an ``is_part_of`` edge is created from SF10102 to US10101.
+   Example of containment: a wall (US10101) contains a reused capital (SF10102). The find is drawn inside the US group node in yEd. (A capital built into a wall, fixed and immovable, is a Repositioned Special Find, RSF: see :ref:`rsfnode`. The figure is older than that definition and still shows it as an SF.) On import, an ``is_part_of`` edge is created from SF10102 to US10101.
 
 **Common use cases:**
 
@@ -168,9 +222,7 @@ In the GraphML representation, containment is expressed through **group nodes**:
 * A reconstructed roof (VSF) is composed of tile fragments (SF) -- each SF ``is_part_of`` the VSF
 * A documentary unit (USD) contains a special find (SF) identified through archival sources
 
-**Allowed Connections:**
-  * Source: Special Find (SF), Virtual Special Find (VSF), Repositioned Special Find (RSF), Stratigraphic Unit (US), Documentary Stratigraphic Unit (USD), Virtual Stratigraphic Unit (USV), Functional Unit
-  * Target: Stratigraphic Unit (US), Documentary Stratigraphic Unit (USD), Virtual Special Find (VSF)
+.. include:: _generated/connections/edge_is_part_of.rst
 
 .. note::
    The container node retains all its normal stratigraphic properties and relationships
@@ -214,7 +266,7 @@ While the Extended Matrix formal language defines a single "provenance" connecto
 * When connecting an Extractor Node to a Document Node, it's processed as an "extracted_from" relationship
 * When connecting a Combiner Node to an Extractor Node, it's managed as a "combines" relationship
 
-This internal differentiation allows s3dgraphy to maintain appropriate validation rules and processing logic while presenting a simplified connection model to users. The user has to do nothing, s3Dgrapy will take care of everything :-)
+This internal differentiation allows s3dgraphy to maintain appropriate validation rules and processing logic while presenting a simplified connection model to users. You draw one kind of provenance line; s3Dgraphy gives each one its precise name.
 
 Swimlanes and Groups in the Multi-Knowledge Graph (MKG)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -223,8 +275,10 @@ In the visualization of the Extended Matrix, swimlanes and groups are represente
 
 1. **Epoch Swimlanes**
    * Nodes within an epoch swimlane are connected to that epoch through two possible relationships:
+
      - ``has_first_epoch``: Indicates the swimlane where a stratigraphic unit first appears
      - ``survive_in_epoch``: Used for subsequent swimlanes where the unit continues to exist
+
    * The survival of a unit in subsequent epochs depends on its relationship with chronologically later continuity nodes
 
 2. **Activity Groups**
@@ -237,9 +291,11 @@ In the visualization of the Extended Matrix, swimlanes and groups are represente
 
 4. **Stratigraphic Container Groups (US, USD, VSF)**
    * A group node with a specific background color identifies a stratigraphic container:
+
      - ``#9B3333`` (dark red): US container (Stratigraphic Unit)
      - ``#D86400`` (orange): USD container (Documentary Stratigraphic Unit)
      - ``#B19F61`` (gold): VSF container (Virtual Special Find)
+
    * On import, the group node is converted into a regular stratigraphic node of the appropriate type
    * Child nodes inside the group receive ``is_part_of`` edges pointing to the container
    * The container retains all normal stratigraphic relationships (epoch, activity, temporal edges)

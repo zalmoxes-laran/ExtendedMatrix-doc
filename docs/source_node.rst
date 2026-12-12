@@ -1,21 +1,27 @@
 Document Nodes: Managing Archaeological Sources
-============================================
+===============================================
 
 .. _documentnodes_extended:
 
 Introduction
------------
+------------
 
-Document nodes (also known as source nodes) are fundamental elements in the Extended Matrix framework, representing primary and secondary sources that support our archaeological interpretations. As described in the paradata nodes section, they form part of the validation chain for archaeological properties. This chapter provides an operational deep-dive into how to effectively manage and organize these sources in practice.
+**A document is a source you can point to: a report, a photograph, a drawing, a 3D survey, a book.** (See :ref:`documentnode` for how it connects.)
+
+*Example.* For the Great Temple of Sarmizegetusa, D.01 is the photogrammetric
+survey of 2015, D.12 is the excavation report of 2013, D.35 a handbook of
+Roman architecture.
+
+Document nodes (also known as source nodes) represent the primary and secondary sources that support our archaeological interpretations. As described in the paradata nodes section, they form part of the validation chain for archaeological properties. This chapter provides an operational deep-dive into how to effectively manage and organize these sources in practice.
 Each document is assigned a unique identifier (e.g., "D.01", "D.02") that serves as a reference throughout the documentation process.
 
 .. note::
    :class: admonition-purple
 
    The structured version of the Document (Source) Nodes is available in JSON format at  
-   `EM Blender Tools - Document Types JSON <https://github.com/zalmoxes-laran/EM-blender-tools/blob/EMtools_3dgraphy/s3Dgraphy/JSON_config/em_document_types.json>`_.
+   `s3Dgraphy - em_document_types.json <https://github.com/ExtendedMatrix/s3Dgraphy/blob/s3dgraphy_v1.6dev/src/s3dgraphy/JSON_config/em_document_types.json>`_.
 
-`new` 3D representation of Document Nodes
+3D representation of Document Nodes
 -----------------------------------------
 
 Document nodes can be represented in 3D space as a collection of digital assets, each corresponding to a specific source. These assets can be visualized in a virtual environment, providing a spatial representation of the documentation sources. The 3D representation is normally created withih the context of a 3D model of the archaeological site or object. In the EM framework, the 3D representation of document nodes is used to visualize the spatial distribution of sources and their relationships to the archaeological properties they validate. They are created using the Blender software and can be exported along with the overall scene in the GLTF format to be reused in EMviq or in Heriverse web-app.
@@ -173,14 +179,14 @@ or precisely placed and vaguely dated, without either statement contaminating
 the other.
 
 Document Types and Classification
--------------------------------
+---------------------------------
 
 The Extended Matrix framework organizes documentation into standardized categories, each mapped to established cultural heritage vocabularies.
 
 Spatial Documentation
-~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 :Getty AAT: `300389935 <http://vocab.getty.edu/aat/300389935>`_
-:CIDOC CRM: :class:`E36_Visual_Item` with property :property:`P67_refers_to`
+:CIDOC CRM: :class:`E36_Visual_Item` with property ``P67_refers_to``
 :Dublin Core: ``dcterms:spatial``
 
 Documents containing spatial information and measurements:
@@ -219,9 +225,9 @@ Documents containing spatial information and measurements:
         * associated_specifications
 
 Scientific Documentation
-~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 :Getty AAT: `300379612 <http://vocab.getty.edu/aat/300379612>`_
-:CIDOC CRM: :class:`E31_Document` with property :property:`P140_assigned_attribute_to`
+:CIDOC CRM: :class:`E31_Document` with property ``P140_assigned_attribute_to``
 
 * **Material Analysis Reports**
     * Formats: PDF, DOCX, XLSX
@@ -256,10 +262,10 @@ Scientific Documentation
         * calibration_curve
 
 Historical Documentation
-~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 :Getty AAT: `300343082 <http://vocab.getty.edu/aat/300343082>`_
 :CIDOC CRM: :class:`E31_Document`; the graph emits
-   :property:`P70i_is_documented_in` from the documented node to the document
+   ``P70i_is_documented_in`` from the documented node to the document
    (the inverse, so the subject is the thing being documented)
 :Dublin Core: ``dcterms:source``
 
@@ -298,9 +304,9 @@ Historical Documentation
         * negative_reference
 
 Conservation Documentation
-~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 :Getty AAT: `300379612 <http://vocab.getty.edu/aat/300379612>`_
-:CIDOC CRM: :class:`E31_Document` with property :property:`P140_assigned_attribute_to`
+:CIDOC CRM: :class:`E31_Document` with property ``P140_assigned_attribute_to``
 :Dublin Core: ``dcterms:provenance``
 
 * **Condition Reports**
@@ -343,7 +349,7 @@ Conservation Documentation
 
 
 Source List Tool
---------------
+----------------
 
 .. figure:: img/source_list.png
    :width: 800
@@ -509,7 +515,7 @@ had to maintain the same source registry in two files.
      propagation from the Source List to the file system.
 
 Team Organization: The Source Hunter
----------------------------------
+------------------------------------
 
 The collection and organization of sources can be efficiently managed by assigning a dedicated team member (the "source hunter") to:
 * Search and collect relevant documentation from libraries and archives
@@ -518,7 +524,7 @@ The collection and organization of sources can be efficiently managed by assigni
 * Track validation properties for each source
 
 Document Organization: The DosCo System
-------------------------------------
+---------------------------------------
 
 Sources are organized in a Dossier Comparativ (DosCo) folder structure where:
 
@@ -536,7 +542,7 @@ Example::
     └── ...
 
 Properties Validation Column
--------------------------
+----------------------------
 
 A key feature of the Source List is the "Property that can validate" column, which:
 * Identifies specific properties that can be validated using each source
@@ -553,7 +559,7 @@ Examples of validation properties:
 * Spatial relationships
 
 Best Practices
-------------
+--------------
 
 1. **Source Collection:**
    * Systematically search both physical and digital archives

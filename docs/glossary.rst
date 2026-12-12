@@ -15,6 +15,36 @@ not as a substitute for the chapters themselves.
 .. glossary::
    :sorted:
 
+   is_after
+   Arrow
+      The relation drawn as an arrow between two stratigraphic units. It
+      goes from the more recent unit to the older one, so in the matrix it
+      points down, and it reads "is after": *SU2 → SU1* means "SU2 is
+      after SU1". ``is_before`` is the same relation read backwards. See
+      :ref:`isafter`.
+
+   serSU
+      One unit made of single objects that repeat and do not touch each
+      other (column bases, capitals, beams), recorded once instead of
+      one unit per object. See :ref:`serusnode`.
+
+   Continuity node
+      The black diamond that says when a unit stops being there. A real
+      unit stays alive until a continuity node closes it; a virtual unit
+      lives only in the epoch where it is drawn unless a continuity node
+      carries it further. See :ref:`continuity_node`.
+
+   US-
+   Negative unit
+      An empty space left by a removal: a pit, an opening broken through
+      a wall, a demolition. Its type in the graph is ``USN``. See
+      :ref:`usnnode`.
+
+   USNt
+   Neutral unit
+      An empty space built on purpose: a door opening, a niche, the volume
+      of a room. It takes only "is after" relations. See :ref:`usntnode`.
+
    Extended Matrix (EM)
    EM
       The formal language for documenting stratigraphy and virtual
@@ -125,8 +155,9 @@ not as a substitute for the chapters themselves.
    Combiner
       A paradata node that *combines* multiple extractor outputs into
       a single :term:`Property (Qualia)` value, typically when a
-      single value cannot be derived from a single source. See
-      :doc:`paradata_group`.
+      single value cannot be derived from a single source. It points
+      to extractors, never directly to documents. See
+      :ref:`combinernode`.
 
    Paradata
       The reasoning that connects sources to interpretive results:

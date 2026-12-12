@@ -6,8 +6,14 @@ Properties of the EM
 What is a property ?
 --------------------
 
-A property is an element that defines a quality of the object to be represented. 
-Properties include
+**A property is one thing we say about a unit: that it exists, its shape, where it stands, what it is made of, its colour.** Each one hangs from its paradata chain (see :doc:`paradata_nodes`), so you can always ask "how do we know?".
+
+*Example.* The foundation SU001 of the Great Temple of Sarmizegetusa has the
+property *material* = stone, read during a visit to the site; the
+reconstructed foundation USV100 has the property *length* = 14.5 m, read on the
+2015 photogrammetric survey.
+
+The properties described on this page are the ones every reconstruction needs:
 
 
 .. _existence:
@@ -15,7 +21,7 @@ Properties include
 Existence
 ---------
 
-The existence property contains the wisdom of the existence of an element.
+**The existence property says why we believe the element was there.**
 
 According to the kind of US-node it is connected to, it can be implicit or to be made explicit.
 An implicit existence is not mandatory nor suggested, an explicit existence should be declared.
@@ -92,7 +98,7 @@ a drawing is evidence, and an extractor can be based on it. See
 .. _placement:
 
 Placement
---------
+---------
 
 Placement is the property that defines the exact location of geometry, either in local or global coordinates. The main sources from which to infer the positioning property of geometry are technical drawings, excavation plans, and photogrammetric models.
 

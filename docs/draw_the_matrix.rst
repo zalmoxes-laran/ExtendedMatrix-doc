@@ -98,8 +98,18 @@ following operations:
 
 .. important::
 
-   By convention, the arrow always points to the older element (arrow
-   pointing from the recent toward the past, i.e. top to bottom).
+   **The arrow always goes down**: from the more recent unit to the older
+   one, and it reads "is after". Read every arrow aloud — *"SU2 is after
+   SU1"* — and if the sentence sounds wrong, turn the arrow round.
+
+   .. figure:: img/connectors/is_after.*
+      :width: 420px
+      :align: center
+
+      Right and wrong: the arrow never climbs. See :ref:`isafter`.
+
+Before drawing your own matrix, read a real one: :doc:`reading_a_graph` walks
+through an excerpt of the Great Temple of Sarmizegetusa.
 
 For the full vocabulary of node types see :doc:`stratigraphic_nodes` and
 :doc:`auxiliary_stratigraphic_nodes`; for arcs and their semantics see
@@ -116,7 +126,8 @@ position.
 Where you can estimate the *life-continuity* of a US — i.e. the unit
 remained in use across several epochs — pick a *continuity* node from the
 template, place it in the end-of-life epoch, and connect it to the
-respective US.
+respective US with an arrow **from the diamond to the unit** (the end is
+after the unit).
 
 Step 4: save the GraphML file
 -----------------------------

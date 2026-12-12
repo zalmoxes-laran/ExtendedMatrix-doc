@@ -9,7 +9,7 @@ Paradata Nodes Group
 
 **Paradata Group** is a specialized node group in the Extended Matrix that encapsulate all paradata related to a specific stratigraphic unit (see the Paradata nodes section). Paradata refers to metadata about the data—information that provides context on how data was collected, processed, and interpreted. Grouping paradata enhances the organization and readability of the matrix.
 
-In the yED palette EM 1.5, paradata groups are visually distinguished by a text background color of `#ffcc99`. This consistent coloring helps users quickly identify paradata groups within the matrix.
+In the yEd palette, paradata groups are visually distinguished by a text background color of `#ffcc99`. This consistent coloring helps users quickly identify paradata groups within the matrix.
 
 An important feature of paradata groups is the ability to **collapse** them into a single node within yED. This functionality improves the readability of the matrix by reducing visual clutter when the detailed paradata information is not needed.
 
@@ -17,7 +17,7 @@ An important feature of paradata groups is the ability to **collapse** them into
    Formalised in EM 1.5 as **DP-60 — Paradata NodeGroup**. The
    ``ParadataNodeGroup`` class (s3Dgraphy) is the structural counterpart
    of the yEd palette entry: it aggregates the per-US paradata chain
-   (``PropertyNode → ExtractorNode → CombinerNode → Document``) into a
+   (``PropertyNode → CombinerNode → ExtractorNode → DocumentNode``, the combiner being optional) into a
    single ``<US>_PD`` container that inherits the US's
    ``is_in_activity`` edge and links its children via
    ``is_in_paradata_nodegroup``. The decluttering benefit is therefore
