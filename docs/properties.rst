@@ -23,12 +23,35 @@ Existence
 
 **The existence property says why we believe the element was there.**
 
-According to the kind of US-node it is connected to, it can be implicit or to be made explicit.
-An implicit existence is not mandatory nor suggested, an explicit existence should be declared.
+Its value is a **sentence, not a yes/no**: why we believe the element was there,
+naming the main proof (*the cuttings for the columns in the stylobate*, *the
+engraving of 1764, D.03*). Its ground is the paradata chain behind it: an
+extractor that reads a document, or a combiner of several.
 
-An implicit existance is in the case of US/USM that are real elements you can see and touch. The same thing happens with the USV/s nodes that represents elements whose existence property is certain. 
+According to the kind of unit it is connected to, it is implicit or expected:
 
-Examples of existence to be made explicit are USD, USV/n and VSF whose certainty of existence should be justified by mentioning the main proof we have.  
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Unit
+     - Existence
+   * - US/USM, USV/s
+     - **implicit** — neither mandatory nor suggested: US/USM are real
+       elements you can see and touch, and the fragment in situ of a USV/s
+       proves that the element was there
+   * - USD, USV/n, VSF and their series (serUSD, serUSVn, serVSF)
+     - **expected** — say it explicitly and justify it: their existence is the
+       hypothesis, and the property names the main proof we have
+
+One property per unit: two sources that disagree are parallel chains that
+reach the same property, not two properties.
+
+In the vocabulary of the properties (see :doc:`qualia`) existence is the term
+``existence``. Graphs written in Italian call the property *esistenza*: they
+are read as the same property, and the file is not rewritten. The vocabulary
+declares the six types on which the property is expected, so a tool can
+offer it first for those units. A unit without it is not refused.
 
 .. _geometry:
 

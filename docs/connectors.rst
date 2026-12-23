@@ -73,7 +73,9 @@ Indicates that two elements are contemporaneous, meaning they existed or were cr
    :width: 128px
    :align: left
 
-Represents the transformation of an object over time, indicating that one stratigraphic unit evolved or changed into another form. This connector uses a **dotted line** in the GraphML representation.
+Links two instances of the same object when the object **changes position in space**: the unit in the new position *changed from* the unit in the original one. The edge goes from the new position to the original one, so in the Matrix the arrow goes **down**, as the chronology does. It is drawn as a **dotted line**.
+
+Use it **only when the object changes position**. A change of function where the object stands creates no instance: the same unit stays one node.
 
 .. include:: _generated/connections/edge_changed_from.rst
 
@@ -83,21 +85,22 @@ Represents the transformation of an object over time, indicating that one strati
 Instance Chains
 ^^^^^^^^^^^^^^^
 
-When the same conceptual object exists across multiple epochs -- each represented as a distinct stratigraphic unit -- the ``changed_from`` connector links these instances into a navigable **instance chain**. The chain is traversed transitively: if A ``changed_from`` B and B ``changed_from`` C, then A, B, and C form a single instance chain representing the complete biography of a physical object through time.
+When the same physical object moves across epochs -- it collapses, is carried away, ends up in a museum -- each position is a distinct stratigraphic unit, and the ``changed_from`` connector links these instances into a navigable **instance chain**. The chain is traversed transitively: if A ``changed_from`` B and B ``changed_from`` C, then A, B, and C form a single instance chain representing the complete biography of a physical object through time.
 
-.. figure:: img/connectors/instance_chain_example.png
-   :width: 200
+.. figure:: img/connectors/instance_chain_example.*
+   :width: 560
    :align: center
+   :alt: Three epoch bands, newer on top. Today: SF5000-A, the capital on the ground. After Rome, the collapse: USD5000-B, the capital collapsed, known from a source. Roman era: USM5000-C, the capital in its original place. Dotted arrows labelled changed from go down from SF5000-A to USD5000-B and from USD5000-B to USM5000-C.
 
-   Example of an instance chain: a capital exists today on the ground as a Special Find (SF5000-C), in a previous epoch as a collapsed element (USD5000-B), and in the Roman era in its original structural position (USM5000-A). The three nodes are linked by dotted connectors.
+   An instance chain: one capital in three positions. Today on the ground as a Special Find (SF5000-A), after Rome collapsed (USD5000-B), in the Roman era in its original place (USM5000-C). The dotted ``changed_from`` arrows go down, from each newer position to the one before it.
 
 For example:
 
-* A capital found on the ground today (Special Find, SF)
-* The same capital as a collapsed element in a previous epoch (Documentary Stratigraphic Unit, USD)
-* The same capital in its original Roman-era position (Stratigraphic Unit, US)
+* A capital found on the ground today (Special Find, SF5000-A)
+* The same capital as a collapsed element in a previous epoch (Documentary Stratigraphic Unit, USD5000-B)
+* The same capital in its original Roman-era position (Stratigraphic Unit, USM5000-C)
 
-These three nodes are connected by ``changed_from`` edges, forming a chain that documents the complete life of a single physical object.
+These three nodes are connected by ``changed_from`` edges -- SF5000-A *changed from* USD5000-B, USD5000-B *changed from* USM5000-C -- forming a chain that documents the complete life of a single physical object. Never the other way round: an edge from USM5000-C to USD5000-B would say that the Roman capital changed from its own collapse.
 
 **Each instance has its own position and its own state.** Being a unit, every instance of the chain has its epochs, its representation models — whose transformation is the position of the object in that epoch — and its *conservation state* property: the capital in its Roman place may be "excellent", the same piece found today "poor". The proxy of the object has **one geometry**, held by one instance; the others are drawn with it, each at its own position. An earlier instance is a Special Find only when the piece we have can be estimated equal to the ancient one; otherwise it is a Virtual Special Find (see :ref:`sfnodes`).
 
@@ -106,10 +109,12 @@ A unit that merely **survives** unchanged into later epochs is not a chain: it i
 .. tip:: Naming Convention for Instance Chains
 
    A recommended (but not enforced) naming convention for instance chains is:
-   ``{TYPE}{ID}-{LETTER}`` where the letter indicates the epoch order
-   (A = most recent, B = previous, C = older, etc.).
+   ``{TYPE}{ID}-{LETTER}``: the same number, a letter for each instance.
+   **The letters tell the instances apart; they are not necessarily in order.**
+   Which instance is older is said by the epoch of each unit and by the
+   direction of ``changed_from``, never by the letter.
 
-   For example: ``USM5000-A``, ``USD5000-B``, ``SF5000-C``.
+   For example: ``SF5000-A``, ``USD5000-B``, ``USM5000-C``.
 
    This convention is purely organisational. The system relies solely on ``changed_from``
    edges to identify chains, never on name parsing.

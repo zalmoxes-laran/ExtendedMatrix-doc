@@ -81,10 +81,6 @@ A continuity node marks the end of a unit **as a whole**. A cut that takes away 
      - nothing of the unit survives as an object (a wall razed, a floor burnt away)
      - E6 Destruction
      - P13 destroyed
-   * - transformed
-     - the unit became another one (a room turned into a cistern)
-     - E81 Transformation
-     - P124 transformed (+ P123 resulted in, towards the units that *changed from* it)
    * - removed
      - the unit was taken out of the unit that held it (a block taken out of a wall, a mosaic lifted)
      - E80 Part Removal

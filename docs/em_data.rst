@@ -110,7 +110,7 @@ with id / ``node_type`` / name / description / ``data{}``, and
 ``edges[]`` with id / ``edge_type`` / source / target — one canonical
 shape for every consumer: EMStudio, Heriverse 1.6+, s3Dgraphy, EM
 tools); and ``layout`` (optional and always reconstructable: canvas,
-epoch swimlanes, sector columns, node positions, folded groups with
+epoch swimlanes, node positions, folded groups with
 their per-context positions for hypergraph navigation, edge routes).
 
 Policy: **GraphML becomes a legacy one-way import** (yEd authoring

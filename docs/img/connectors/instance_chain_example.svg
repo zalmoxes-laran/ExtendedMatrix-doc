@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 405" width="700" height="405" role="img"><title>An instance chain: one capital in three positions</title><rect width="100%" height="100%" fill="#FFFFFF"/><rect x="20" y="20" width="660" height="120" fill="#E4ECF6"/><rect x="20" y="20" width="150" height="120" fill="#FFFFFF" fill-opacity="0.55"/><text x="32.0" y="72.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222222" text-anchor="start" font-weight="bold"><tspan x="32.0" dy="0">Today</tspan></text><rect x="20" y="140" width="660" height="120" fill="#D3E0EF"/><rect x="20" y="140" width="150" height="120" fill="#FFFFFF" fill-opacity="0.55"/><text x="32.0" y="192.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222222" text-anchor="start" font-weight="bold"><tspan x="32.0" dy="0">After Rome:</tspan><tspan x="32.0" dy="17.5">the collapse</tspan></text><rect x="20" y="260" width="660" height="120" fill="#E4ECF6"/><rect x="20" y="260" width="150" height="120" fill="#FFFFFF" fill-opacity="0.55"/><text x="32.0" y="312.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222222" text-anchor="start" font-weight="bold"><tspan x="32.0" dy="0">Roman era</tspan></text><text x="32.0" y="402.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555555" text-anchor="start" font-weight="normal" font-style="italic"><tspan x="32.0" dy="0">newer on top, older below</tspan></text><svg x="230.0" y="44.7" width="140.0" height="70.6" viewBox="0 0 23.51 11.86">
+  <defs>
+    <style>
+      .gSF-1 {
+        fill: #000;
+        font-family: MyriadPro-Regular, 'Myriad Pro';
+        font-size: 4px;
+      }
+
+      .gSF-2 {
+        fill: #a19435;
+      }
+
+      .gSF-2, .gSF-3 {
+        stroke-width: 0px;
+      }
+
+      .gSF-3 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g>
+    <g>
+      <g>
+        <polygon class="gSF-3" points="7.01 11.36 .5 8.08 .5 3.78 7.01 .5 16.51 .5 23.01 3.78 23.01 8.08 16.51 11.36 7.01 11.36"/>
+        <path class="gSF-2" d="M16.39,1l6.12,3.09v3.68l-6.12,3.09H7.12L1,7.77v-3.68L7.12,1h9.26M16.62,0H6.89L0,3.48v4.91l6.89,3.48h9.74l6.89-3.48V3.48l-6.89-3.48h0Z"/>
+      </g>
+    </g>
+  </g>
+</svg><text x="300.0" y="85.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222222" text-anchor="middle" font-weight="normal"><tspan x="300.0" dy="0">SF5000-A</tspan></text><text x="390.0" y="85.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222222" text-anchor="start" font-weight="normal"><tspan x="390.0" dy="0">the capital on the ground today</tspan></text><svg x="230.0" y="167.2" width="140.0" height="65.6" viewBox="0 0 23.25 10.9">
+  <defs>
+    <style>
+      .gUSD-1 {
+        fill: #d86400;
+      }
+
+      .gUSD-1, .gUSD-2 {
+        stroke-width: 0px;
+      }
+
+      .gUSD-3 {
+        fill: #000;
+        font-family: MyriadPro-Regular, 'Myriad Pro';
+        font-size: 4px;
+      }
+
+      .gUSD-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g>
+    <g>
+      <g>
+        <rect class="gUSD-2" x=".5" y=".5" width="22.25" height="9.9" rx="2.96" ry="2.96"/>
+        <path class="gUSD-1" d="M19.79,1c1.36,0,2.46,1.1,2.46,2.46v3.98c0,1.36-1.1,2.46-2.46,2.46H3.46c-1.36,0-2.46-1.1-2.46-2.46v-3.98c0-1.36,1.1-2.46,2.46-2.46h16.33M19.79,0H3.46C1.56,0,0,1.56,0,3.46v3.98c0,1.9,1.56,3.46,3.46,3.46h16.33c1.9,0,3.46-1.56,3.46-3.46v-3.98c0-1.9-1.56-3.46-3.46-3.46h0Z"/>
+      </g>
+    </g>
+  </g>
+</svg><text x="300.0" y="205.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222222" text-anchor="middle" font-weight="normal"><tspan x="300.0" dy="0">USD5000-B</tspan></text><text x="390.0" y="205.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222222" text-anchor="start" font-weight="normal"><tspan x="390.0" dy="0">the capital collapsed, known from a source</tspan></text><svg x="230.0" y="284.2" width="140.0" height="71.5" viewBox="0 0 22.98 11.74">
+  <defs>
+    <style>
+      .gUS-1 {
+        fill: #000;
+        font-family: MyriadPro-Regular, 'Myriad Pro';
+        font-size: 4px;
+      }
+
+      .gUS-2 {
+        fill: #fff;
+      }
+
+      .gUS-2, .gUS-3 {
+        stroke-width: 0px;
+      }
+
+      .gUS-3 {
+        fill: #9b3333;
+      }
+    </style>
+  </defs>
+  <g>
+    <g>
+      <g>
+        <rect class="gUS-2" x=".5" y=".5" width="21.98" height="10.74"/>
+        <path class="gUS-3" d="M21.98,1v9.74H1V1h20.98M22.98,0H0v11.74h22.98V0h0Z"/>
+      </g>
+    </g>
+  </g>
+</svg><text x="300.0" y="325.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222222" text-anchor="middle" font-weight="normal"><tspan x="300.0" dy="0">USM5000-C</tspan></text><text x="390.0" y="325.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222222" text-anchor="start" font-weight="normal"><tspan x="390.0" dy="0">the capital in its original place</tspan></text><polyline points="300.0,114.0 300.0,166.0" fill="none" stroke="#222222" stroke-width="2.6" stroke-dasharray="1.5 6" stroke-linecap="round"/><polygon points="300.0,166.0 305.0,155.0 295.0,155.0" fill="#222222"/><text x="312.0" y="144.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#222222" text-anchor="start" font-weight="normal" font-style="italic"><tspan x="312.0" dy="0">changed from</tspan></text><polyline points="300.0,234.0 300.0,286.0" fill="none" stroke="#222222" stroke-width="2.6" stroke-dasharray="1.5 6" stroke-linecap="round"/><polygon points="300.0,286.0 305.0,275.0 295.0,275.0" fill="#222222"/><text x="312.0" y="264.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#222222" text-anchor="start" font-weight="normal" font-style="italic"><tspan x="312.0" dy="0">changed from</tspan></text></svg>

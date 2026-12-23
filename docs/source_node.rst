@@ -375,8 +375,10 @@ Source List schema
 
 .. versionchanged:: 1.6
    Two-sheet structure (Analytical / Comparative Sources) canonicalised.
-   The *Type* column is promoted to a closed controlled vocabulary
-   aligned with the DocumentNode three-axis classification (DP-07).
+   The *Type* column is read through a **table of correspondences** of
+   the import onto the closed fields of the document (DP-07); *Notes* go
+   after the description, *original id.* becomes the document's inventory
+   number (E.D., 23 December 2026).
    The Source List can now be merged directly into the ``Documents``
    sheet of ``em_data.xlsx`` (DP-02) without manual duplication. See
    DP-58 in the development projects index at
@@ -428,49 +430,55 @@ importers for backward compatibility.
      - DocumentNode ``description``
    * - **Url**
      - Citation / DOI / web URL
-     - Bibliographic citation or URL
+     - Bibliographic citation or URL, as it is
      - "Daicoviciu H. et al., *Sargetia* XIV, 1979"
      - recommended
-     - DocumentNode ``url``
+     - DocumentNode ``url``, as written: a citation too
    * - **Property that can validate**
      - Qualia / properties this source can support
      - Comma-separated names (see :doc:`qualia`)
      - ``geometry, material, elevation``
      - recommended
-     - Drives ExtractorNode targeting
+     - Stays in the sheet: a guide for whoever builds the chains (the
+       import says that the column holds values)
    * - **original id.**
      - Archive or library reference
      - Free text
      - "ASR, Fondo Disegni, b.12, c.34r"
      - optional
-     - DocumentNode ``archive_reference``
+     - A property of the document, quale ``inventory_number``
+       (``has_property``)
    * - **Type**
-     - Source typology (closed vocabulary [#typevocab16]_)
-     - One of: ``3d``, ``pdf``, ``image``, ``map``, ``text``, ``audio``, ``dataset``
-     - ``pdf``
+     - Source typology, in the words of the list ([#typevocab16]_)
+     - A value of the table of correspondences
+     - ``3D``
      - yes
-     - Axis 2 ``content_nature`` + Axis 3 ``geometry``
+     - The closed fields ``content_nature``, ``document_type``,
+       ``document_subtype``
    * - **Preview**
      - Optional thumbnail
      - Embedded image cell
      - —
      - optional
-     - UI hint (Document Manager)
+     - No field: the picture of a document is its file in DosCo
    * - **Notes**
      - Free-form annotations
      - Free text
      - "OCR quality low for pp. 142–148"
      - optional
-     - DocumentNode ``notes``
+     - After the description, a blank line between («Notes: …»)
 
-.. [#typevocab16] The 1.6 *Type* vocabulary is the canonical projection
-   of DP-07 Axes 2 and 3 onto a flat label set:
-   ``3d`` → 3d_object + reality_based;
-   ``pdf`` / ``text`` → 2d_object (no geometry);
-   ``image`` / ``map`` → 2d_object + observable;
-   ``audio`` / ``dataset`` → no geometry.
-   Importers translate each Type back into the full three-axis tuple at
-   ingest time.
+.. [#typevocab16] The *Type* is read through a **table of
+   correspondences**, written in the import's mapping, English and
+   Italian side by side: ``3D`` → ``3d_object`` · ``spatial_documentation``
+   · ``3d_model``; *Planimetry*, *Plan*, *Elevation*, *Graphic survey*
+   (*Planimetria*, *Pianta*, *Prospetto*, *rilievo grafico*) →
+   ``2d_object`` · ``spatial_documentation`` · ``technical_drawing``;
+   *Photo*, *Image*, *Text*, *PDF*, *engraving*, *Perspective drawing*,
+   *Axonometry*, *Photographic survey* and their Italian names →
+   ``2d_object`` only, with no type guessed; *Analisi documentale* is read
+   as a text. A value without a correspondence **does not enter**: the
+   preview of the import lists it, and nothing is guessed.
 
 **Worked example (excerpt)**
 
@@ -488,13 +496,13 @@ importers for backward compatibility.
      - Photogrammetric model of the Great Temple
      - Demetrescu E., 2015 (unpublished)
      - geometry, material, elevation, surface_treatment
-     - 3d
+     - 3D
      -
    * - D.02
      - Excavation report 1975–1977
      - Daicoviciu H. et al., *Sargetia* XIV, 1979, pp. 139–154
      - stratigraphy, architecture, dimensions, construction_technique
-     - pdf
+     - PDF
      - OCR low pp. 142–148
 
 **Integration with em_data.xlsx (DP-02)**
