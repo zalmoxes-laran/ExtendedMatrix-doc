@@ -1,90 +1,136 @@
-PyArchInit ↔ Extended Matrix integration
-=========================================
+pyArchInit and Extended Matrix
+==============================
 
-`PyArchInit <https://www.pyarchinit.org/>`_ is a QGIS-based archaeological
-data management system widely used in the Italian archaeology community.
-Since AI06 (release 5.5.0-alpha, 2026), PyArchInit ships an automatic
-mapping layer to Extended Matrix via the s3dgraphy library: stratigraphic
-records authored in PyArchInit can be exported as EM-compatible GraphML
-files, and reimported with full round-trip identity preservation.
+`pyArchInit <https://www.pyarchinit.org/>`_ is a QGIS plugin for the management of
+archaeological data, widely used in Italy. An excavation recorded there can enter
+Extended Matrix with its units, its relations and its finds, be studied and
+reconstructed, and go back into the sheets it came from. This page says how, from the
+point of view of whoever works on the dig.
 
-This page explains the architecture of the bridge from an EM author's
-perspective. For PyArchInit's own documentation, please refer to the
-project's official site:
+.. note::
 
-- Main site: `pyarchinit.org <https://www.pyarchinit.org/>`__
-- API documentation: `pyarchinit-api.readthedocs.io <https://pyarchinit-api.readthedocs.io/>`__
-- Source repository: `github.com/pyarchinit/pyarchinit <https://github.com/pyarchinit/pyarchinit>`__
+   This page describes the way that begins with EM 1.6 and the community package
+   *pyArchInit* 0.2.0 (29 December 2026). It needs a version of s3Dgraphy later than
+   1.6.0.dev251. The pyArchInit plugin asks for a fixed version of s3Dgraphy: until
+   that is raised, the plugin itself keeps reading the unit sheets with the older
+   mapping. If you work with EM 1.5, read `the page of the 1.5 manual
+   <https://docs.extendedmatrix.org/en/1.5/cookbook/pyarchinit_integration.html>`__.
 
-What the bridge does
---------------------
+One file between the two
+------------------------
 
-PyArchInit's stratigraphic table is mapped to Extended Matrix nodes
-through a projector layer that lives inside PyArchInit. The mapping
-preserves:
+What ties pyArchInit to EM is a **mapping**: for every column of a table it says where
+it arrives in the graph, or why it stays in the database. The mappings, one for each
+table, are in a package of their own, `pyarchinit
+<https://github.com/ExtendedMatrix/em-profiles/tree/main/profiles/pyarchinit>`__. The
+description of each field is by Enzo Cocca, who develops pyArchInit.
 
-- **Stratigraphic units**: each row of ``us_table`` becomes an EM
-  stratigraphic node (US, USV, etc.) with the appropriate node type
-  derived from PyArchInit's typology field.
-- **Activities**: PyArchInit's ``attivita`` column maps to EM
-  ``ActivityNodeGroup`` (historical-intent semantics).
-- **Spatial dimensions**: as of AI07 (planned release on top of
-  s3dgraphy 0.1.41), spatial columns (``struttura``, ``area``,
-  ``settore``, ``ambient``, ``saggio``, ``quad_par``) map to EM
-  ``LocationNodeGroup`` with appropriate ``kind`` discriminators
-  (``functional`` / ``study``).
-- **Toponym chain**: from ``site_table.{nazione, regione, provincia,
-  comune}``, an automatic recursive ``LocationNodeGroup(kind="toponym")``
-  chain is generated.
-- **Paradata**: site-level Author / License / Embargo paradata from
-  PyArchInit's metadata fields (shipped since 5.4.0-alpha).
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
 
-Round-trip integrity
---------------------
+   * - In pyArchInit
+     - In Extended Matrix
+   * - the SU sheet (``us_table``)
+     - a stratigraphic unit, with its properties, its relations, its places and epochs
+   * - periods and phases
+     - epochs
+   * - structures
+     - functional units, which gather the stratigraphic units
+   * - finds, samples, bags
+     - special finds, samples, bags of finds, each tied to its unit
+   * - documents
+     - documents (:doc:`../source_node`)
+   * - site, topographic units
+     - the place of the site, topographic units
+   * - staff, attendance, equipment, expenses
+     - the people, activities, things and expenses of the study, with the classes of
+       CIDOC CRM
 
-The bridge guarantees that an export → reimport cycle preserves the
-``us_table`` byte-for-byte (validated by an integration test suite
-contributed to s3dgraphy in pyarchinit/pyarchinit#5). This means: if
-you author in PyArchInit, export to GraphML, open in yEd, save without
-edits, and reimport into PyArchInit — your data is unchanged.
+Pottery, stone elements, fauna, burials and individuals are drafts, still to be
+decided: no tool offers them for import. Of the staff only the names enter the graph;
+tax codes, bank details, pay and sickness stay in the database.
 
-This is the cornerstone that allows PyArchInit and Extended Matrix
-workflows to coexist: changes made in yEd (e.g., manual matrix
-refinement) can be inspected and merged back into PyArchInit's
-database when appropriate.
+From the database to the graph
+------------------------------
 
-When to use this integration
-----------------------------
+#. **Install the package.** In EMStudio, ``Settings… ▸ Extensions``, from the official
+   repository or from its archive with **Install from disk…**. For a script:
 
-- You already work with PyArchInit for excavation data management and
-  want to add EM-style stratigraphic reasoning and reconstruction on
-  top, without re-typing your data.
-- You want to extract a previously-recorded PyArchInit dataset into
-  EM for analysis or publication.
-- You are publishing a multi-site or multi-period project and need
-  to combine multiple PyArchInit databases into a unified EM workspace.
+   .. code-block:: sh
 
-The bridge does not replace either system: it gives them a shared
-language. PyArchInit remains the canonical authoring tool for field
-recording; Extended Matrix remains the canonical environment for
-reconstructive reasoning and publication.
+      python -m s3dgraphy.extensions install pyarchinit-0.2.0.zip
 
-Setting up the integration
---------------------------
+#. **Import the units.** ``File ▸ Import ▸ Table with a mapping…``, then choose the
+   ``.sqlite`` database. EMStudio proposes the mapping, says how many columns it covers,
+   and asks for the short code of the site. A database with several sites becomes one
+   graph for each. The steps are in the EMStudio manual, `Read a table through a mapping
+   <https://docs.extendedmatrix.org/projects/emstudio-doc/en/1.6/how-to/bring-in/read-a-table-through-a-mapping.html>`__.
+#. **Import the other tables into the same graph**, after the units, so that every find
+   and every sample meets its layer. When the unit is not there, the import counts the
+   case and says it: it does not invent one.
+#. **Read the warnings.** They speak of the data: a word where a code was expected, a
+   period that no table declares.
 
-The bridge code lives inside PyArchInit. Once you install PyArchInit
-5.5.0-alpha or later, the EM export and reimport flows are available
-from PyArchInit's own menu. There is no separate installation step
-on the Extended Matrix side beyond having a recent EM Tools / s3dgraphy
-release.
+pyArchInit can also write the em.json of a site by itself, for EMStudio to open, and
+bring the site with its images into a room of a `StratiGraph node
+<https://docs.stratigraph-eccch.eu/projects/node/en/latest/>`__, where the team works on
+it together. No live connector is needed between the two programs: the file, or the
+room, is the meeting place.
 
-For technical details on the projector layer (target audience: developers
-writing custom mappers for other databases), see the s3dgraphy
-documentation on building consumer integrations.
+And back
+--------
+
+The way back reads the same mapping, reversing each rule. Three things follow, and they
+are what makes it safe to try:
+
+- a column the mapping does not name is never touched;
+- a graph nobody has changed writes nothing in the database;
+- when a value has changed, only its cell is written.
+
+On pyArchInit's sample database, the unit sheets and the thirteen other tables,
+imported and sent back unchanged, leave every cell as it was. Work on a copy of the
+database all the same, the first time.
+
+Some data have no place in the graph and therefore do not return from it: they never left
+the database. The date in words (``datazione``) is one of these, because pyArchInit writes
+it again from the period and the phase.
+
+Photographs and plans
+---------------------
+
+The graph cites the images, it does not contain them. The files are deposited on a node,
+each with its author, its date and its licence. In pyArchInit's sample database these
+three are empty: when they are, whoever deposits must state them. How to group the files,
+and how to tie them to a layer or a find, is in `the data provider's guide, §9
+<https://github.com/ExtendedMatrix/em-profiles/blob/main/docs/data-provider.md#9-photographs-plans-and-other-files>`__.
+
+When the mapping is wrong
+-------------------------
+
+You know the dig, and a field arrives in the wrong place, or does not arrive. Correct it:
+the mapping is a file, and changing it does not need a programmer. `The data provider's
+guide <https://github.com/ExtendedMatrix/em-profiles/blob/main/docs/data-provider.md>`__
+(`in Italian
+<https://github.com/ExtendedMatrix/em-profiles/blob/main/docs/data-provider.it.md>`__) uses
+this very sheet as its example, column by column.
+
+When to use it
+--------------
+
+- You already record with pyArchInit, and want to reason on the stratigraphy and the
+  reconstruction with EM without typing the data again.
+- You want to study or publish an excavation recorded some time ago.
+- You work with a team in which some use pyArchInit and others EMStudio or Blender.
+
+Neither system replaces the other. pyArchInit remains the place of the recording on the
+dig, EM the place where the interpretation is built and its reasons are kept.
 
 See also
 --------
 
-- :doc:`../ecosystem` — version-agnostic registry of third-party tools
-  that consume s3dgraphy (includes the canonical PyArchInit ecosystem
-  entry with maintainer and licence metadata).
+- :doc:`../onboarding`, if you want to bring the data of another program.
+- :doc:`../ecosystem`, the tools that use s3Dgraphy, with their maintainers and licences.
+- `pyarchinit.org <https://www.pyarchinit.org/>`__, the `API documentation
+  <https://pyarchinit-api.readthedocs.io/>`__ and the `source repository
+  <https://github.com/pyarchinit/pyarchinit>`__ of pyArchInit.

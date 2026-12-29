@@ -118,10 +118,12 @@ When you are ready to *publish* a reconstruction with its full paradata chain, t
 
 EM is implemented as a Python knowledge-graph library (**s3dgraphy**) that you can plug into any platform — Revit, 3ds Max, Unity, Unreal, custom pipelines. s3dgraphy is the computational implementation of EM as a property knowledge graph (GraphML / JSON), extracted from EM Tools so it can live anywhere Python runs. You write the visual layer for your platform; s3dgraphy enforces the EM data model under the hood. Full reference in the `s3dgraphy documentation <https://docs.extendedmatrix.org/projects/s3dgraphy/en/v1.6/>`__ *(under construction)* and in the `s3dgraphy repository <https://github.com/zalmoxes-laran/s3dgraphy>`__.
 
+**Do you want to bring something of your own?** The data of a program or a database, a vocabulary, a plugin: :doc:`onboarding` shows the three roads and where each one begins.
+
 Contributing features back:
 
 * **For EM Tools in Blender** — start with the Python-for-Blender introduction `here <https://www.youtube.com/watch?v=rKGNc6CQ2cg>`__ (Italian, English subtitles) and ask the community on `Telegram <https://t.me/UserGroupEM>`__ or `Facebook <https://www.facebook.com/groups/extendedmatrix>`__.
-* **For s3dgraphy** — see the `Contributing Guidelines <https://github.com/zalmoxes-laran/s3dgraphy/blob/main/CONTRIBUTING.md>`__ on GitHub.
+* **For s3dgraphy** — open an issue or a pull request on `GitHub <https://github.com/ExtendedMatrix/s3Dgraphy/issues>`__.
 
 .. admonition:: Take action — *write a 20-line Python script*
    :class: tip

@@ -77,6 +77,9 @@ s3dgraphy repository.
 How to be listed
 ----------------
 
+If the integration is still to be written, begin from :doc:`onboarding`: it says
+how the data of a program enter Extended Matrix.
+
 Maintainers of consumer tools that want to be added to this page are
 invited to open an issue on the
 `s3dgraphy issue tracker

@@ -40,6 +40,9 @@ Quick start
    * - :doc:`learn_EM`
      - The guided tour through this manual — calibrated for humanists,
        archaeologists, 3D modellers and developers.
+   * - :doc:`onboarding`
+     - Bring your own data, vocabularies or code to Extended Matrix: which
+       road is yours, and where it begins.
 
 Documentation across the EM Ecosystem
 =====================================
@@ -205,7 +208,7 @@ is shared with a team rather than kept on one computer.
 .. toctree::
    :hidden:
    :maxdepth: 1
-   :caption: Onboarding
+   :caption: Contributing
 
    onboarding
 
